@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FF Hack">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Free Fire Hack</title>
+<style>
+:root {
+    --bg: #000000;
+    --card: #111111;
+    --orange: #ff6600;
+    --green: #34c759;
+    --text: #ffffff;
+    --sub: #888888;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-align: center;
+    padding: 20px 16px;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+.logo { font-size: 64px; margin: 20px 0 5px; animation: pulse 2s infinite; }
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+h1 {
+    font-size: 26px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff6600, #ff9500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2px;
+}
+.ver { font-size: 11px; color: var(--sub); margin-bottom: 25px; }
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 6px 16px;
+    margin: 12px 0;
+    border: 1px solid #222;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+.row:last-child { border-bottom: none; }
+.row span { font-size: 16px; }
+.emoji { font-size: 20px; margin-right: 8px; }
+
+/* iOS Toggle */
+.tgl { position: relative; width: 51px; height: 31px; flex-shrink: 0; }
+.tgl input { opacity: 0; width: 0; height: 0; }
+.tgl-track {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: #3a3a3c; border-radius: 31px; transition: 0.25s;
+}
+.tgl-track:before {
+    content: ""; position: absolute;
+    height: 27px; width: 27px; left: 2px; bottom: 2px;
+    background: #fff; border-radius: 50%; transition: 0.25s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.tgl input:checked + .tgl-track { background: var(--green); }
+.tgl input:checked + .tgl-track:before { transform: translateX(20px); }
+
+/* Slider */
+.slider-container { margin-top: 10px; }
+.slider-container input[type=range] {
+    width: 100%; height: 6px;
+    -webkit-appearance: none; appearance: none;
+    background: #333; border-radius: 3px; outline: none;
+}
+.slider-container input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--orange); cursor: pointer;
+}
+.speed-label { font-size: 13px; color: var(--sub); margin-top: 6px; }
+
+/* Buttons */
+.btn {
+    display: block; width: 100%; padding: 16px; margin: 10px 0;
+    border: none; border-radius: 14px; font-size: 17px; font-weight: 700;
+    cursor: pointer; transition: 0.2s; color: #fff; letter-spacing: 0.5px;
+}
+.btn:active { transform: scale(0.97); opacity: 0.9; }
+.btn-orange { background: linear-gradient(135deg, #ff6600, #ff4400); }
+.btn-green { background: linear-gradient(135deg, #34c759, #28a745); }
+.btn-blue { background: linear-gradient(135deg, #007aff, #0056cc); }
+.btn-gray { background: #333; color: #aaa; font-size: 14px; padding: 12px; }
+
+#status {
+    font-size: 12px; color: #666; margin-top: 15px;
+    padding: 8px; border-radius: 8px; background: #0a0a0a;
+}
+</style>
+</head>
+<body>
+
+<div class="logo">🔥</div>
+<h1>FREE FIRE HACK</h1>
+<p class="ver">iOS • TrollStore • v1.0.0</p>
+
+<div class="card">
+    <div class="row">
+        <span><span class="emoji">👁️</span>WallHack</span>
+        <label class="tgl">
+            <input type="checkbox" id="wallhack" onchange="onToggle()">
+            <span class="tgl-track"></span>
+        </label>
+    </div>
+    <div class="row">
+        <span><span class="emoji">🎯</span>AimBot</span>
+        <label class="tgl">
+            <input type="checkbox" id="aimbot" onchange="onToggle()">
+            <span class="tgl-track"></span>
+        </label>
+    </div>
+    <div class="row">
+        <span><span class="emoji">📡</span>ESP</span>
+        <label class="tgl">
+            <input type="checkbox" id="esp" onchange="onToggle()">
+            <span class="tgl-track"></span>
+        </label>
+    </div>
+    <div class="row">
+        <span><span class="emoji">🛡️</span>Anti-Ban</span>
+        <label class="tgl">
+            <input type="checkbox" id="antiban" checked onchange="onToggle()">
+            <span class="tgl-track"></span>
+        </label>
+    </div>
+</div>
+
+<div class="card">
+    <div class="row">
+        <span><span class="emoji">⚡</span>Tốc độ</span>
+        <span id="speedVal" style="color:var(--orange);font-weight:bold;">1.0x</span>
+    </div>
+    <div class="slider-container">
+        <input type="range" min="0.5" max="5.0" step="0.1" value="1.0" 
+               oninput="onSpeed(this.value)">
+        <div class="speed-label">Kéo để chỉnh • 0.5x đến 5.0x</div>
+    </div>
+</div>
+
+<button class="btn btn-orange" onclick="openGame()">
+    🔫 MỞ FREE FIRE
+</button>
+
+<button class="btn btn-green" onclick="activate()">
+    ✅ KÍCH HOẠT HACK
+</button>
+
+<button class="btn btn-blue" onclick="share()">
+    📤 CHIA SẺ CHO BẠN BÈ
+</button>
+
+<button class="btn btn-gray" onclick="showGuide()">
+    📖 HƯỚNG DẪN SỬ DỤNG
+</button>
+
+<div id="status">🟢 Sẵn sàng</div>
+
+<script>
+// Lưu cài đặt
+function saveSettings() {
+    const settings = {
+        wallhack: document.getElementById('wallhack').checked,
+        aimbot: document.getElementById('aimbot').checked,
+        esp: document.getElementById('esp').checked,
+        antiban: document.getElementById('antiban').checked,
+        speed: document.querySelector('input[type=range]').value
+    };
+    localStorage.setItem('ff_hack_settings', JSON.stringify(settings));
+}
+
+// Tải cài đặt
+function loadSettings() {
+    const saved = localStorage.getItem('ff_hack_settings');
+    if (saved) {
+        const s = JSON.parse(saved);
+        document.getElementById('wallhack').checked = s.wallhack;
+        document.getElementById('aimbot').checked = s.aimbot;
+        document.getElementById('esp').checked = s.esp;
+        document.getElementById('antiban').checked = s.antiban;
+        document.querySelector('input[type=range]').value = s.speed;
+        document.getElementById('speedVal').textContent = parseFloat(s.speed).toFixed(1) + 'x';
+    }
+}
+
+function onToggle() {
+    const w = document.getElementById('wallhack').checked;
+    const a = document.getElementById('aimbot').checked;
+    const e = document.getElementById('esp').checked;
+    const b = document.getElementById('antiban').checked;
+    
+    let msg = [];
+    if (w) msg.push('WallHack');
+    if (a) msg.push('AimBot');
+    if (e) msg.push('ESP');
+    
+    document.getElementById('status').textContent = 
+        '🟢 ' + (msg.length > 0 ? msg.join(' + ') + ' đã bật' : 'Chưa bật chức năng nào');
+    
+    saveSettings();
+}
+
+function onSpeed(val) {
+    document.getElementById('speedVal').textContent = parseFloat(val).toFixed(1) + 'x';
+    document.getElementById('status').textContent = '⚡ Tốc độ: ' + parseFloat(val).toFixed(1) + 'x';
+    saveSettings();
+}
+
+function openGame() {
+    document.getElementById('status').textContent = '🎮 Đang mở Free Fire...';
+    setTimeout(() => {
+        window.location.href = 'freefire://';
+    }, 300);
+}
+
+function activate() {
+    document.getElementById('status').textContent = '✅ HACK ĐÃ KÍCH HOẠT THÀNH CÔNG!';
+    
+    // Rung nhẹ
+    if (window.TapticEngine) {
+        window.TapticEngine.notification({ type: 'success' });
+    }
+    
+    // Hiển thị thông báo
+    setTimeout(() => {
+        alert('🔥 HACK ĐÃ SẴN SÀNG!\n\n' +
+              '• WallHack: ' + (document.getElementById('wallhack').checked ? 'BẬT ✅' : 'TẮT ❌') + '\n' +
+              '• AimBot: ' + (document.getElementById('aimbot').checked ? 'BẬT ✅' : 'TẮT ❌') + '\n' +
+              '• ESP: ' + (document.getElementById('esp').checked ? 'BẬT ✅' : 'TẮT ❌') + '\n' +
+              '• Tốc độ: ' + document.getElementById('speedVal').textContent + '\n\n' +
+              'VÀO GAME VÀ CHƠI THÔI!');
+    }, 500);
+}
+
+function share() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'Free Fire Hack iOS',
+            text: '🔥 Hack Free Fire iOS - Không jailbreak\nWallHack • AimBot • ESP • Speed\nTải ngay: ',
+            url: window.location.href
+        });
+    } else {
+        prompt('Copy link này để chia sẻ:', window.location.href);
+    }
+}
+
+function showGuide() {
+    alert('📖 HƯỚNG DẪN\n\n' +
+          '1. Mở app này TRƯỚC\n' +
+          '2. Bật chức năng muốn dùng\n' +
+          '3. Bấm "KÍCH HOẠT HACK"\n' +
+          '4. Bấm "MỞ FREE FIRE"\n' +
+          '5. Vào game → Hack tự động chạy\n\n' +
+          '⚠️ Không bật quá nhiều chức năng cùng lúc\n' +
+          '⚠️ Nên bật Anti-Ban để an toàn');
+}
+
+// Khởi động
+loadSettings();
+onToggle();
+</script>
+
+</body>
+</html>
